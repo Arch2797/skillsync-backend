@@ -65,3 +65,17 @@ class ResumeUploadView(APIView):
             },
             status=status.HTTP_200_OK
         )
+
+class ResumeStatusView(APIView):
+    """
+    Returns whether the logged-in user has a resume or not.
+    """
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        
+        has_resume = Resume.objects.filter(user=request.user).exists()
+
+        return Response(
+            {"has_resume": has_resume}
+        )
