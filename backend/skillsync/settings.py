@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     # Local apps
     'users',
     'resume',
+    'skills',
 ]
 
 REST_FRAMEWORK = {
