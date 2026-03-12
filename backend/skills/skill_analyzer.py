@@ -5,7 +5,11 @@ def analyze_skill_gap(resume_text, target_role):
 
     resume_skills = extract_skills_from_text(resume_text)
 
-    required_skills = ROLES_SKILLS.get(target_role.lower(), [])
+    role_key = target_role.lower()
+
+    roles_map = {role.lower(): skills for role, skills in ROLES_SKILLS.items()}
+
+    required_skills = roles_map.get(role_key, [])
 
     missing_skills = [
         skill for skill in required_skills

@@ -1,3 +1,34 @@
-from django.shortcuts import render
+from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework import status
 
-# Create your views here.
+from resume.models import Resume
+from skills.serializers import SkillAnalysisSerializer
+from skills.skill_analyzer import analyze_skill_gap
+
+class SkillAnalysisView(APIView):
+
+    permission_classes = []
+
+    def post(self, request):
+        
+        serializer = SkillAnalysisSerializer(data=request.data)
+
+        if not serializer.is_valid():
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+        target_role = serializer.validated_data["target_role"]
+
+        try:
+            resume = request.user.resume
+        except Resume.DoesNotExist:
+            return Response(
+                {"detail": "Resume not uploaded."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        
+        resume_text = resume.parsed_text
+        analysis_result = analyze_skill_gap(resume_text, target_role)
+
+        return Response(analysis_result)
