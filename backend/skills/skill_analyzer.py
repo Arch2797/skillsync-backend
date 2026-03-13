@@ -11,14 +11,24 @@ def analyze_skill_gap(resume_text, target_role):
 
     required_skills = roles_map.get(role_key, [])
 
+    matched_skills = [
+        skill for skill in required_skills
+        if skill in resume_skills
+    ]
+
     missing_skills = [
         skill for skill in required_skills
         if skill not in resume_skills
     ]
 
+    if required_skills:
+        match_score = int((len(matched_skills) / len(required_skills)) * 100)
+    else:
+        match_score = 0
+
     return {
         "target_role": target_role,
-        "resume_skills": resume_skills,
-        "required_skills": required_skills,
+        "match_score": match_score,
+        "matched_skills": matched_skills,
         "missing_skills": missing_skills
     }
