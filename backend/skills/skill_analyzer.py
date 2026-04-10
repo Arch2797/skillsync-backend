@@ -1,5 +1,6 @@
 from skills.extractor import extract_skills_from_text
 from skills.skill_catalog import ROLES_SKILLS
+from skills.roadmap_generator import generate_learning_roadmap
 
 def analyze_skill_gap(resume_text, target_role):
 
@@ -26,9 +27,12 @@ def analyze_skill_gap(resume_text, target_role):
     else:
         match_score = 0
 
+    learning_roadmap = generate_learning_roadmap(missing_skills)
+
     return {
         "target_role": target_role,
         "match_score": match_score,
         "matched_skills": matched_skills,
-        "missing_skills": missing_skills
+        "missing_skills": missing_skills,
+        "learning_roadmap": learning_roadmap
     }
