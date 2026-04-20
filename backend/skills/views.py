@@ -6,6 +6,7 @@ from rest_framework import status
 from resume.models import Resume
 from skills.serializers import SkillAnalysisSerializer
 from skills.skill_analyzer import analyze_skill_gap
+from skills.role_recommender import RoleRecommender
 
 class SkillAnalysisView(APIView):
 
@@ -32,3 +33,26 @@ class SkillAnalysisView(APIView):
         analysis_result = analyze_skill_gap(resume_text, target_role)
 
         return Response(analysis_result)
+
+class RoleRecommenderView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        try:
+            resume = request.user.resume
+        except Resume.DoesNotExist:
+            return Response(
+                {"detail": "Resume not uploaded"},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        recommender = RoleRecommender()
+
+        recommendations = recommender.recommend_roles(
+            resume.parsed_text
+        )
+
+        return Response({
+            "recommended_roles": recommendations
+        })
