@@ -7,6 +7,7 @@ from resume.models import Resume
 from skills.serializers import SkillAnalysisSerializer
 from skills.skill_analyzer import analyze_skill_gap
 from skills.role_recommender import RoleRecommender
+from skills.project_recommender import ProjectRecommender
 
 class SkillAnalysisView(APIView):
 
@@ -32,6 +33,13 @@ class SkillAnalysisView(APIView):
         resume_text = resume.parsed_text
         analysis_result = analyze_skill_gap(resume_text, target_role)
 
+        missing_skills = analysis_result["missing_skills"]
+
+        recommender = ProjectRecommender()
+        projects = recommender.recommend_projects(missing_skills)
+
+        analysis_result["recommended_projects"] = projects
+
         return Response(analysis_result)
 
 class RoleRecommenderView(APIView):
@@ -55,4 +63,36 @@ class RoleRecommenderView(APIView):
 
         return Response({
             "recommended_roles": recommendations
+        })
+
+class ProjectRecommendationView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+
+        serializer = SkillAnalysisSerializer(data=request.data)
+
+        if not serializer.is_valid():
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+        target_role = serializer.validated_data["target_role"]
+
+        try:
+            resume = request.user.resume
+        except Resume.DoesNotExist:
+            return Response(
+                {"detail": "Resume not uploaded."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        analysis = analyze_skill_gap(resume.parsed_text, target_role)
+        missing_skills = analysis["missing_skills"]
+
+        recommender = ProjectRecommender()
+        projects = recommender.recommend_projects(missing_skills)
+
+        return Response({
+            "target_role": target_role,
+            "recommended_projects": projects
         })
