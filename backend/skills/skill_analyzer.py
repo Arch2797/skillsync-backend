@@ -2,6 +2,34 @@ from skills.extractor import extract_skills_from_text
 from skills.skill_catalog import ROLES_SKILLS
 from skills.roadmap_generator import generate_learning_roadmap
 
+def calculate_weighted_score(resume_skills, role_skills):
+
+    CORE_SKILL_COUNT = 5
+    CORE_WEIGHT = 2
+    SECONDARY_WEIGHT = 1
+
+    core_skills = role_skills[:CORE_SKILL_COUNT]
+    secondary_skills = role_skills[CORE_SKILL_COUNT:]
+
+    matched_weight = 0
+    total_weight = 0
+
+    for skill in core_skills:
+        total_weight += CORE_WEIGHT
+        if skill in resume_skills:
+            matched_weight += CORE_WEIGHT
+
+    for skill in secondary_skills:
+        total_weight += SECONDARY_WEIGHT
+        if skill in resume_skills:
+            matched_weight += SECONDARY_WEIGHT
+
+    if total_weight == 0:
+        return 0
+
+    return round((matched_weight / total_weight) * 100, 2)
+
+
 def analyze_skill_gap(resume_text, target_role):
 
     resume_skills = extract_skills_from_text(resume_text)
@@ -22,10 +50,7 @@ def analyze_skill_gap(resume_text, target_role):
         if skill not in resume_skills
     ]
 
-    if required_skills:
-        match_score = int((len(matched_skills) / len(required_skills)) * 100)
-    else:
-        match_score = 0
+    match_score = calculate_weighted_score(resume_skills, required_skills)
 
     learning_roadmap = generate_learning_roadmap(missing_skills)
 
