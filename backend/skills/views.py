@@ -11,7 +11,7 @@ from skills.project_recommender import ProjectRecommender
 
 class SkillAnalysisView(APIView):
 
-    permission_classes = []
+    permission_classes = [IsAuthenticated]
 
     def post(self, request):
         
