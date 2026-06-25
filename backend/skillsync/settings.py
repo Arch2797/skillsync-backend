@@ -1,13 +1,21 @@
+import os
 from pathlib import Path
 from datetime import timedelta
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-d%vi@alj+7)4m(@3h-tu6)vg4lzpa0qlz+!!$w2=g7(%qqxfx4'
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'django-insecure-d%vi@alj+7)4m(@3h-tu6)vg4lzpa0qlz+!!$w2=g7(%qqxfx4'
+)
 
-DEBUG = True
+DEBUG = os.environ.get("DEBUG", "True") == "True"
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+    ".onrender.com",
+]
 
 INSTALLED_APPS = [
     'corsheaders',
