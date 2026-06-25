@@ -9,3 +9,4 @@ PyJWT==2.10.1
 pypdf==6.7.0
 sqlparse==0.5.5
 tzdata==2025.3
+whitenoise==6.12.0
