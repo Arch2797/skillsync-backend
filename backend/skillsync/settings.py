@@ -16,6 +16,7 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
     ".onrender.com",
+    "skillsync-backend-5k38.onrender.com",
 ]
 
 INSTALLED_APPS = [
@@ -125,4 +126,5 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
+    "https://skillsync-frontend-rho.vercel.app",
 ]
