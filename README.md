@@ -32,10 +32,17 @@ The backend is built with Django REST Framework and uses a rule-based skill extr
 - Simple JWT
 
 **Database**
-- SQLite
+- SQLite (Local Development)
+- PostgreSQL (Production - Render)
+
+**Deployment**
+- Render
+- Gunicorn
+- WhiteNoise
 
 **Libraries**
-- PyPDF (PDF Parsing)
+- PyPDF
+- dj-database-url
 
 ---
 
@@ -167,11 +174,17 @@ http://127.0.0.1:8000/
 
 ## Future Enhancements
 
-- PostgreSQL Support
 - Job Description Matching
 - AI Resume Feedback
 - Learning Resource Recommendations
 - Docker Deployment
+
+---
+
+## Live Demo
+
+- **Frontend:** https://skillsync-frontend-rho.vercel.app
+- **Backend API:** https://skillsync-backend-5k38.onrender.com
 
 ---
 
